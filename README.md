@@ -5,6 +5,15 @@ ROS 2 Jazzy workspace for the Manibot mobile base, which runs on an NVIDIA Jetso
 vision and voice stack for interacting with people. The arm that rides on top lives in
 [manibot-arm](https://github.com/mohamed-m-saber/manibot-arm).
 
+<p>
+  <img src="docs/manibot.jpg" width="32%" alt="Manibot mobile manipulator">
+  <img src="docs/slam.jpg" width="33%" alt="Lidar SLAM: the robot maps the arena (map in the corner)">
+  <img src="docs/navigation.jpg" width="33%" alt="Autonomous navigation with Nav2">
+</p>
+
+▶️ **Video:** [ManiBot Orin: autonomous manipulation and navigation platform](https://www.youtube.com/watch?v=CCtYUMaw_nc)
+· [Product page](https://robox-industries.com/products/manibot-orin)
+
 ## Packages
 
 | Package | What it does |
