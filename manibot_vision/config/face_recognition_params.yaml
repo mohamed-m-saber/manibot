@@ -1,0 +1,36 @@
+face_recognition_node:
+  ros__parameters:
+    # --- Topics ---
+    image_topic: /camera/color/image_raw
+    depth_topic: /camera/depth/image_raw
+    use_depth: true
+    sensor_qos: true            # true = best-effort/keep-last-5 (typical camera QoS)
+
+    # --- Models (defaults already point at scripts/ next to the node) ---
+    # detector_model_path: ""
+    # recognizer_model_path: ""
+    database_path: "/home/manibot/manibot_ws/src/manibot_vision/scripts/face_database.json"
+
+    # --- Detection ---
+    detection_score_threshold: 0.9   # YuNet confidence gate
+    nms_threshold: 0.3
+    top_k: 5000
+    min_face_size_px: 60             # ignore tiny/far faces
+    use_cuda: false                  # true only if OpenCV was built w/ CUDA DNN
+
+    # --- Recognition / matching ---
+    match_cosine_threshold: 0.363    # OpenCV-published SFace threshold; raise
+                                      # (e.g. 0.45) for stricter, fewer false accepts
+
+    # --- Enrollment (asking for a name) ---
+    blur_var_threshold: 60.0         # Laplacian variance; reject blurry samples
+    stable_frames_required: 12       # ~0.4s at 30fps of continuous "unknown"
+    min_embeddings_before_prompt: 4
+    samples_per_enrollment: 6
+    max_enrollment_distance_m: 3.0
+    re_ask_cooldown_sec: 20.0        # don't nag if operator skipped naming
+    recognition_greet_cooldown_sec: 30.0
+    track_timeout_sec: 1.5
+    track_iou_threshold: 0.3
+
+    publish_annotated_image: true

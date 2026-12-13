@@ -1,0 +1,23 @@
+<launch>
+    <!-- Bring up the Astra Pro camera driver (adjust the package name below
+         if astra_pro_launch.xml lives somewhere other than the astra_camera
+         package's own launch/ directory on your system). -->
+    <include file="$(find-pkg-share astra_camera)/launch/astra_pro_launch.xml"/>
+
+    <!-- Face recognition node -->
+    <arg name="image_topic" default="/camera/color/image_raw"/>
+    <arg name="depth_topic" default="/camera/depth/image_raw"/>
+    <arg name="use_depth" default="true"/>
+    <arg name="use_cuda" default="false"/>
+    <arg name="params_file"
+         default="$(find-pkg-share manibot_vision)/config/face_recognition_params.yaml"/>
+
+    <node pkg="manibot_vision" exec="face_recognition_node.py" name="face_recognition_node"
+          output="screen">
+        <param name="image_topic" value="$(var image_topic)"/>
+        <param name="depth_topic" value="$(var depth_topic)"/>
+        <param name="use_depth" value="$(var use_depth)"/>
+        <param name="use_cuda" value="$(var use_cuda)"/>
+        <param from="$(var params_file)"/>
+    </node>
+</launch>

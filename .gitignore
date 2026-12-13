@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+venv/
+*.onnx
+*.onnx.data
+*.engine
+*.db
+*.so
+*.so.*
+ros2_astra_camera/
+rplidar_ros/
+*.pt
+*.pth
+*.bak*
+# personal data: face embeddings of real people, voice recordings
+face_database.json
+*.wav
+*.mp3
+.*.swp

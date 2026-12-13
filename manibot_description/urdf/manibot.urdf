@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.6.0-4-g7f85cfe  Build Version: 1.6.7995.38578
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="manibot_description">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.027834 0.00020385 0.051649"
+        rpy="0 0 0" />
+      <mass
+        value="2.3082" />
+      <inertia
+        ixx="0.01103"
+        ixy="-5.2132E-05"
+        ixz="-0.00022975"
+        iyy="0.022112"
+        iyz="1.546E-06"
+        izz="0.030849" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.65098 0.61961 0.58824 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="imu_Link">
+    <inertial>
+      <origin
+        xyz="-0.00041696 8.5955E-05 -0.00058675"
+        rpy="0 0 0" />
+      <mass
+        value="0.00098313" />
+      <inertia
+        ixx="2.7279E-08"
+        ixy="-1.604E-10"
+        ixz="-1.8297E-11"
+        iyy="4.8044E-08"
+        iyz="-1.9736E-12"
+        izz="7.4856E-08" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/imu_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/imu_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="imu_joint"
+    type="fixed">
+    <origin
+      xyz="-0.00035844 0.00013373 0.01065"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="imu_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="camera_link">
+    <inertial>
+      <origin
+        xyz="-0.0192449397788167 0.000273716927759349 -0.00049369620660511"
+        rpy="0 0 0" />
+      <mass
+        value="0.183480710458804" />
+      <inertia
+        ixx="0.000397603361097688"
+        ixy="3.14205577745178E-06"
+        ixz="5.21328850110774E-08"
+        iyy="3.71256157702871E-05"
+        iyz="1.31706890526247E-09"
+        izz="0.000407449144122093" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/depth_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/depth_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="camera_joint"
+    type="fixed">
+    <origin
+      xyz="0.18008 0.0011042 0.097142"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="camera_link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="laser">
+    <inertial>
+      <origin
+        xyz="0.0133128049787951 -0.000284722958568295 -0.0272580326407181"
+        rpy="0 0 0" />
+      <mass
+        value="0.0661166213039487" />
+      <inertia
+        ixx="1.69747161291629E-05"
+        ixy="-1.41536442138228E-07"
+        ixz="-4.28717553017857E-07"
+        iyy="2.12072889941387E-05"
+        iyz="5.65395256351746E-09"
+        izz="3.56904625257711E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/lidar_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/lidar_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="lidar_joint"
+    type="fixed">
+    <origin
+      xyz="0.053847 0.00039715 0.1269"
+      rpy="0 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="laser" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="fl_wheel_link">
+    <inertial>
+      <origin
+        xyz="0.00014712 3.5846E-06 0.017457"
+        rpy="0 0 0" />
+      <mass
+        value="0.084644" />
+      <inertia
+        ixx="1.7486E-05"
+        ixy="-2.9352E-12"
+        ixz="9.2367E-08"
+        iyy="1.7486E-05"
+        iyz="-4.6853E-12"
+        izz="2.8198E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/fl_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/fl_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fl_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.14378 0.13825 0.0165"
+      rpy="1.5708 0 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="fl_wheel_link" />
+    <axis
+      xyz="-0.0086219 0 -0.99996" />
+  </joint>
+  <link
+    name="fr_wheel_link">
+    <inertial>
+      <origin
+        xyz="4.33444079850354E-06 -2.36933688158025E-06 0.0174572470344612"
+        rpy="0 0 0" />
+      <mass
+        value="0.0846443818681789" />
+      <inertia
+        ixx="1.74855914605926E-05"
+        ixy="-1.09576462831253E-11"
+        ixz="-3.16568365885338E-12"
+        iyy="1.74856125467441E-05"
+        iyz="3.94395960730198E-12"
+        izz="2.81988325480893E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/fr_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/fr_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="fr_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="0.14614 -0.13574 0.0165"
+      rpy="-1.5708 0 0.0086221" />
+    <parent
+      link="base_link" />
+    <child
+      link="fr_wheel_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+  <link
+    name="rl_wheel_link">
+    <inertial>
+      <origin
+        xyz="-4.1979E-06 -2.6039E-06 0.017457"
+        rpy="0 0 0" />
+      <mass
+        value="0.084644" />
+      <inertia
+        ixx="1.7486E-05"
+        ixy="-3.3024E-12"
+        ixz="4.9895E-12"
+        iyy="1.7486E-05"
+        iyz="9.0049E-13"
+        izz="2.8199E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/rl_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/rl_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rl_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.14621 0.13575 0.0165"
+      rpy="1.5708 0 0.0086221" />
+    <parent
+      link="base_link" />
+    <child
+      link="rl_wheel_link" />
+    <axis
+      xyz="0 0 -1" />
+  </joint>
+  <link
+    name="rr_wheel_link">
+    <inertial>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <mass
+        value="0.084644" />
+      <inertia
+        ixx="1.7486E-05"
+        ixy="-3.3024E-12"
+        ixz="4.9895E-12"
+        iyy="1.7486E-05"
+        iyz="9.0049E-13"
+        izz="2.8199E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/rr_wheel_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://manibot_description/meshes/rr_wheel_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="rr_wheel_joint"
+    type="continuous">
+    <origin
+      xyz="-0.14386 -0.13724 0.0165"
+      rpy="-1.5708 0 0.0086221" />
+    <parent
+      link="base_link" />
+    <child
+      link="rr_wheel_link" />
+    <axis
+      xyz="0 0 1" />
+  </joint>
+</robot>
